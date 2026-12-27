@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — SnapShelf AI Product Studio</title>
+  <meta name="description" content="Generate studio-quality product photography with AI in seconds." />
+
+  <!-- Fonts Preconnect & Stylesheet -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" />
+
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="/css/dashboard.css" />
+
+  <!-- JavaScript -->
+  <script type="module" src="/js/dashboard.js"></script>
+  <script type="module" src="/js/auth.js"></script>
+</head>
+<body class="dashboard-layout">
+
+  <!-- 1. Left Sidebar Navigation -->
+  <aside class="sidebar" id="dashboardSidebar">
+    <div>
+      <!-- Brand Logo -->
+      <div class="sidebar-header">
+        <a href="/index.html" class="logo">
+          <div class="logo-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+              <circle cx="12" cy="13" r="4"/>
+            </svg>
+          </div>
+          <span>SnapShelf<span>.AI</span></span>
+        </a>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav>
+        <ul class="sidebar-menu">
+          <li>
+            <a href="#dashboard" class="sidebar-link active" id="navDashboard">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="7" rx="1"/>
+                <rect x="14" y="3" width="7" height="7" rx="1"/>
+                <rect x="14" y="14" width="7" height="7" rx="1"/>
+                <rect x="3" y="14" width="7" height="7" rx="1"/>
+              </svg>
+              <span>Dashboard</span>
+            </a>
+          </li>
+
+          <li>
+            <a href="#generate" class="sidebar-link" id="navGenerate">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+              </svg>
+              <span>Generate Images</span>
+            </a>
+          </li>
+
+          <li>
+            <a href="#history" class="sidebar-link" id="navHistory">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+              <span>History</span>
+            </a>
+          </li>
+
+          <li>
+            <a href="/index.html#pricing" class="sidebar-link" id="navPricing">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
+                <line x1="1" y1="10" x2="23" y2="10"/>
+              </svg>
+              <span>Pricing</span>
+            </a>
+          </li>
+
+          <li>
+            <a href="#settings" class="sidebar-link" id="navSettings">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+              </svg>
+              <span>Settings</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+
+    <!-- Sidebar Bottom (Credit Card & Logout) -->
+    <div class="sidebar-footer">
+      <!-- Plan Usage Widget -->
+      <div class="credit-widget">
+        <div class="credit-info">
+          <span class="credit-title">Free Plan Limit</span>
+          <span class="credit-amount" id="creditCountAmount">5 / 5 Free Generations</span>
+        </div>
+        <div class="credit-progress-bar">
+          <div class="credit-progress-fill"></div>
+        </div>
+        <a href="/index.html#pricing" class="btn btn-primary btn-sm" id="upgradePlanBtn" style="width: 100%; justify-content: center;">
+          Upgrade Plan
+        </a>
+      </div>
+
+      <!-- Logout Link -->
+      <a href="/login.html" class="sidebar-link" id="logoutBtn" style="color: #f43f5e;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+          <polyline points="16 17 21 12 16 7"/>
+          <line x1="21" y1="12" x2="9" y2="12"/>
+        </svg>
+        <span>Logout</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- 2. Main Dashboard Layout -->
+  <div class="dashboard-main">
+    
+    <!-- Top Header -->
+    <header class="dashboard-header">
+      <div class="header-user-welcome">
+        <!-- Mobile Sidebar Hamburger -->
+        <button class="sidebar-toggle-btn" id="sidebarToggleBtn" aria-label="Toggle Sidebar">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round"/>
+          </svg>
+        </button>
+
+        <div>
+          <h1 class="welcome-title">Welcome back</h1>
+          <p class="welcome-subtitle">AI Product Photography Studio</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <!-- Notification Button -->
+        <button class="notification-btn" id="notificationBtn" aria-label="Notifications" title="Notifications">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+          <div class="notification-dot"></div>
+        </button>
+
+        <!-- User Avatar Badge -->
+        <div class="user-profile-badge">
+          <div class="user-avatar">•</div>
+          <span class="user-name-label">Account</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Dashboard Content Body -->
+    <main class="dashboard-content">
+      
+      <!-- Studio Generation Panel -->
+      <section class="glass-panel studio-grid" style="padding: 28px;">
+        
+        <!-- Left: 4. Upload Section -->
+        <div>
+          <h2 class="style-section-title">
+            <span>1. Upload Product Photo</span>
+          </h2>
+
+          <div class="upload-box" id="uploadBox">
+            <input type="file" class="file-input-hidden" id="productFileInput" accept="image/png, image/jpeg, image/webp" />
+
+            <div class="upload-icon-wrapper">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/>
+                <line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+            </div>
+
+            <h3 class="upload-title">Drag & drop product image</h3>
+            <p class="upload-subtitle">or click to browse from device</p>
+            <span class="file-specs">Supports PNG, JPG, WEBP • Max 10MB</span>
+
+            <!-- Preview Overlay Container -->
+            <div class="upload-preview-container" id="uploadPreviewContainer">
+              <img src="" id="previewImg" alt="Product Preview" class="preview-img" />
+              
+              <!-- Success Ready Badge -->
+              <div class="upload-success-badge" id="uploadSuccessBadge" style="display: flex; align-items: center; justify-content: center; gap: 8px;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+                <span>Image ready for generation</span>
+              </div>
+
+              <button type="button" class="remove-file-btn" id="removeFileBtn">✕ Change Image</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: 5. Style Selection & 6. AI Options -->
+        <div>
+          <!-- 5. Style Selection -->
+          <h2 class="style-section-title">
+            <span>2. Select Studio Scene Style</span>
+          </h2>
+
+          <div class="styles-grid" id="stylesGrid">
+            
+            <div class="style-card selected" data-style-name="Amazon White Background">
+              <span class="style-card-icon">📦</span>
+              <span class="style-card-name">Amazon White</span>
+            </div>
+
+            <div class="style-card" data-style-name="Luxury Studio">
+              <span class="style-card-icon">✨</span>
+              <span class="style-card-name">Luxury Studio</span>
+            </div>
+
+            <div class="style-card" data-style-name="Lifestyle Scene">
+              <span class="style-card-icon">☕</span>
+              <span class="style-card-name">Lifestyle</span>
+            </div>
+
+            <div class="style-card" data-style-name="Minimal Stage">
+              <span class="style-card-icon">🏛️</span>
+              <span class="style-card-name">Minimal</span>
+            </div>
+
+            <div class="style-card" data-style-name="Premium Black">
+              <span class="style-card-icon">🖤</span>
+              <span class="style-card-name">Premium Black</span>
+            </div>
+
+            <div class="style-card" data-style-name="Outdoor Nature">
+              <span class="style-card-icon">🌿</span>
+              <span class="style-card-name">Outdoor</span>
+            </div>
+
+          </div>
+
+          <!-- 6. AI Options Switches -->
+          <h2 class="style-section-title">
+            <span>3. AI Enhancements</span>
+          </h2>
+
+          <div class="options-list">
+            
+            <div class="option-row">
+              <div class="option-info">
+                <span class="option-label">Remove Background</span>
+              </div>
+              <div class="toggle-switch active" id="toggleBgRemove">
+                <div class="toggle-thumb"></div>
+              </div>
+            </div>
+
+            <div class="option-row">
+              <div class="option-info">
+                <span class="option-label">Improve Ray-Traced Lighting</span>
+              </div>
+              <div class="toggle-switch active" id="toggleLighting">
+                <div class="toggle-thumb"></div>
+              </div>
+            </div>
+
+            <div class="option-row">
+              <div class="option-info">
+                <span class="option-label">Add Realistic Contact Shadows</span>
+              </div>
+              <div class="toggle-switch active" id="toggleShadows">
+                <div class="toggle-thumb"></div>
+              </div>
+            </div>
+
+            <div class="option-row">
+              <div class="option-info">
+                <span class="option-label">Enhance Texture Quality</span>
+              </div>
+              <div class="toggle-switch active" id="toggleQuality">
+                <div class="toggle-thumb"></div>
+              </div>
+            </div>
+
+            <div class="option-row">
+              <div class="option-info">
+                <span class="option-label">Ultra-Sharp HD Details (1024x1024px)</span>
+              </div>
+              <div class="toggle-switch active" id="toggleHd">
+                <div class="toggle-thumb"></div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- 7. Variations Selector -->
+          <div class="variations-container" style="margin-bottom: 20px;">
+            <div class="variations-header" style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
+              <span class="option-label" style="font-size: 0.95rem; font-weight: 700; color: var(--text-primary);">Photo Variations</span>
+              <span class="variations-credit-tag" id="variationsCreditTag" style="font-size: 0.8rem; color: var(--text-primary); font-weight: 600; background: rgba(0, 0, 0, 0.05); border: 1px solid rgba(0, 0, 0, 0.12); padding: 2px 8px; border-radius: var(--radius-pill);">1 Credit</span>
+            </div>
+            <div class="variations-pill-group" id="variationsPillGroup" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;">
+              <button type="button" class="variation-pill active" data-count="1">1</button>
+              <button type="button" class="variation-pill" data-count="2">2</button>
+              <button type="button" class="variation-pill" data-count="3">3</button>
+              <button type="button" class="variation-pill" data-count="4">4</button>
+            </div>
+          </div>
+
+          <!-- 8. Generate Button -->
+          <button type="button" class="btn btn-primary btn-generate" id="generateBtn">
+            Generate 1 Product Photo (1 Credit)
+          </button>
+
+        </div>
+
+      </section>
+
+      <!-- 8. Recent Generations Grid -->
+      <section>
+        <div class="generations-section-header">
+          <h2 class="generations-title">Recent Studio Generations</h2>
+          <span id="generationsCountText" style="font-size: 0.85rem; color: var(--text-tertiary);">0 renders saved</span>
+        </div>
+
+        <div class="generations-grid" id="generationsGrid">
+          
+          <!-- Empty State Placeholder (Shown by default when user has no generations yet) -->
+          <div class="empty-state-box" id="emptyStateBox">
+            <div class="empty-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                <circle cx="8.5" cy="8.5" r="1.5"/>
+                <polyline points="21 15 16 10 5 21"/>
+              </svg>
+            </div>
+            <h3 class="empty-title">No generations yet</h3>
+            <p class="empty-subtitle">Your generated product photos will appear here.</p>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+</body>
+</html>

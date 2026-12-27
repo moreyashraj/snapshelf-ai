@@ -1,0 +1,15 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+*service-account*.json
+*-firebase-adminsdk-*.json
+app.zip
+100 app ideas.pdf
+Microsoft.Services.Store.winmd
+images sample/
+scratch/

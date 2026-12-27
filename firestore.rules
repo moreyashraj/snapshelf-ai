@@ -1,0 +1,135 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model (SnapShelf AI)
+// ===============================================================
+//
+// All writes across every collection are performed strictly
+// server-side via the Firebase Admin SDK (firebase-admin/firestore)
+// inside ACID transactions. Clients have zero write permissions.
+//
+// Collection: users
+// Document ID: {uid} (matches Firebase Auth UID)
+// Access: Owner read-only; all client writes denied.
+// Fields (server-managed, contains PII):
+//   - uid: string (required, immutable) - Firebase User ID
+//   - email: string (optional, PII) - User email address
+//   - displayName: string (optional) - User display name
+//   - plan: string (required) - Subscription plan ('free', 'pro', etc.)
+//   - freeGenerationsUsed: int (required) - Free generations consumed
+//   - freeGenerationsLimit: int (required) - Max free generations allowed
+//   - credits: int (optional, legacy) - Legacy credit counter
+//   - createdAt: timestamp (required, immutable) - Creation timestamp
+//   - updatedAt: timestamp (optional) - Last update timestamp
+//
+// Collection: generationUsage
+// Document ID: {usageId}
+// Access: Owner read-only (matched on resource.data.userId); no client writes.
+// Fields (server-managed audit ledger):
+//   - userId: string (required, immutable) - Owner Firebase UID
+//   - reservationId: string (optional, immutable) - Linked reservation ID
+//   - generationNumber: int (required) - Sequential generation count
+//   - variationCount: int (optional) - Variations rendered
+//   - style: string (optional) - Selected studio style
+//   - provider: string (required) - AI provider identifier
+//   - model: string (required) - AI model identifier
+//   - createdAt: timestamp (required, immutable) - Log timestamp
+//
+// Collection: creditUsage (legacy)
+// Document ID: {usageId}
+// Access: Owner read-only (matched on resource.data.userId); no client writes.
+// Fields (server-managed legacy ledger):
+//   - userId: string (required, immutable) - Owner Firebase UID
+//
+// Collection: generationReservations
+// Document ID: {reservationId}
+// Access: Server-only internal transaction ledger (no client read/write).
+// Fields (server-managed):
+//   - userId: string (required) - Owner Firebase UID
+//   - requestedCount: int (required) - Credits reserved (1-4)
+//   - successfulCount: int (optional) - Successful variations
+//   - failedCount: int (optional) - Failed variations
+//   - refundedCount: int (required) - Credits refunded
+//   - status: string (required) - 'reserved' | 'settled' | 'refunded'
+//   - style: string (optional) - Selected studio style
+//   - createdAt: timestamp (required) - Reservation timestamp
+//   - settledAt: timestamp (optional) - Settlement timestamp
+//
+// Collection: generations
+// Document ID: {generationId}
+// Access: Owner read-only (matched on resource.data.userId); no client writes.
+// Fields (server-managed metadata; images stored client-side in IndexedDB):
+//   - userId: string (required, immutable) - Owner Firebase UID
+//   - reservationId: string (optional, immutable) - Linked reservation ID
+//   - selectedStyle: string (required) - Selected product photo style
+//   - status: string (required) - 'completed' | 'partial' | 'failed'
+//   - provider: string (required) - AI provider identifier
+//   - model: string (required) - AI model identifier
+//   - variationCount: int (required) - Variations produced
+//   - requestedCount: int (optional) - Variations requested
+//   - hasInputImage: bool (optional) - Whether input image was supplied
+//   - enhancements: map (optional) - Enhancement toggle flags
+//   - createdAt: timestamp (required, immutable) - Record timestamp
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Check if the request comes from an authenticated user
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // Check if the authenticated user owns the path identified by userId
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    // User profile documents (contains PII & server-authoritative quota/plan fields)
+    // Clients can only read their own document; all writes go through Firebase Admin SDK.
+    match /users/{uid} {
+      allow read: if isOwner(uid);
+      allow create, update, delete: if false;
+    }
+
+    // Generation usage audit ledger records
+    // Disallow `resource == null` to prevent probing non-existent usage document IDs.
+    // Querying requires filtering by `where('userId', '==', request.auth.uid)`.
+    match /generationUsage/{usageId} {
+      allow read: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow create, update, delete: if false;
+    }
+
+    // Legacy credit usage collection (read-only for document owner)
+    match /creditUsage/{usageId} {
+      allow read: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow create, update, delete: if false;
+    }
+
+    // Internal server-only transactional reservation ledger (zero client access)
+    match /generationReservations/{reservationId} {
+      allow read, write: if false;
+    }
+
+    // Authoritative product generation history metadata records
+    // Server-only writes via Firebase Admin SDK; clients can only read their own records.
+    match /generations/{generationId} {
+      allow read: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow create, update, delete: if false;
+    }
+
+    // Default deny catch-all (covers all other collections and nested subcollections)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

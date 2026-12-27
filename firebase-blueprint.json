@@ -1,0 +1,204 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile tracking server-authoritative free generation usage and subscription tier (read-only to clients).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Unique Firebase User ID"
+        },
+        "email": {
+          "type": "string",
+          "description": "User email address"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Display name of the user"
+        },
+        "freeGenerationsUsed": {
+          "type": "integer",
+          "description": "Number of reserved/used free AI image generations on the free plan (0 to limit)"
+        },
+        "freeGenerationsLimit": {
+          "type": "integer",
+          "description": "Maximum allowed free image generations on the free plan (default 5)"
+        },
+        "plan": {
+          "type": "string",
+          "description": "Subscription plan name ('free', 'pro', etc.)"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when the user record was created"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when the user record was last updated"
+        }
+      },
+      "required": ["uid", "freeGenerationsUsed", "freeGenerationsLimit", "plan", "createdAt"]
+    },
+    "GenerationReservation": {
+      "title": "GenerationReservation",
+      "description": "Internal server-only ledger ensuring atomic and idempotent credit reservations and refunds.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "UID of the user whose credits were reserved"
+        },
+        "requestedCount": {
+          "type": "integer",
+          "description": "Number of credits reserved for this request (1-4)"
+        },
+        "successfulCount": {
+          "type": "integer",
+          "description": "Number of variations that succeeded"
+        },
+        "failedCount": {
+          "type": "integer",
+          "description": "Number of variations that failed"
+        },
+        "refundedCount": {
+          "type": "integer",
+          "description": "Number of credits refunded for this reservation"
+        },
+        "status": {
+          "type": "string",
+          "description": "Reservation lifecycle status: 'reserved' | 'settled' | 'refunded'"
+        },
+        "style": {
+          "type": "string",
+          "description": "Selected studio style"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when reservation was created"
+        },
+        "settledAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when reservation was finalized"
+        }
+      },
+      "required": ["userId", "requestedCount", "refundedCount", "status", "createdAt"]
+    },
+    "GenerationUsage": {
+      "title": "GenerationUsage",
+      "description": "Server-only audit ledger entry recording each completed image generation batch (read-only to owner).",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "UID of the user who performed the generation"
+        },
+        "reservationId": {
+          "type": "string",
+          "description": "Corresponding reservation ID"
+        },
+        "generationNumber": {
+          "type": "integer",
+          "description": "Sequential generation count for the user at settlement time"
+        },
+        "variationCount": {
+          "type": "integer",
+          "description": "Number of successfully rendered variations in the batch"
+        },
+        "style": {
+          "type": "string",
+          "description": "Style chosen for the generation"
+        },
+        "provider": {
+          "type": "string",
+          "description": "Actual AI provider identifier ('cloudflare', 'gemini', 'pollinations')"
+        },
+        "model": {
+          "type": "string",
+          "description": "Actual AI model identifier used"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when the generation was logged"
+        }
+      },
+      "required": ["userId", "generationNumber", "provider", "model", "createdAt"]
+    },
+    "Generation": {
+      "title": "Generation",
+      "description": "Server-authoritative product photo generation metadata record (images stored locally in IndexedDB, never raw base64 in Firestore).",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "UID of the user who requested the generation"
+        },
+        "reservationId": {
+          "type": "string",
+          "description": "Unique reservation/batch identifier"
+        },
+        "selectedStyle": {
+          "type": "string",
+          "description": "The product photography style selected by the user"
+        },
+        "status": {
+          "type": "string",
+          "description": "Status of the generation batch ('completed' | 'partial' | 'failed')"
+        },
+        "provider": {
+          "type": "string",
+          "description": "Actual AI provider used ('cloudflare' | 'gemini' | 'pollinations')"
+        },
+        "model": {
+          "type": "string",
+          "description": "Actual AI model used"
+        },
+        "variationCount": {
+          "type": "integer",
+          "description": "Number of variations successfully produced"
+        },
+        "requestedCount": {
+          "type": "integer",
+          "description": "Number of variations requested"
+        },
+        "hasInputImage": {
+          "type": "boolean",
+          "description": "Whether an uploaded product photo was supplied"
+        },
+        "enhancements": {
+          "type": "object",
+          "description": "Selected AI enhancement toggle flags"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the generation record was saved"
+        }
+      },
+      "required": ["userId", "selectedStyle", "status", "provider", "model", "variationCount", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": "User",
+      "description": "User profile documents with server-authoritative free generation counters (client read-only)"
+    },
+    "/generationReservations/{reservationId}": {
+      "schema": "GenerationReservation",
+      "description": "Server-only transactional reservation ledger (no client access)"
+    },
+    "/generationUsage/{usageId}": {
+      "schema": "GenerationUsage",
+      "description": "Server-only audit ledger of completed AI generations (owner read-only)"
+    },
+    "/generations/{generationId}": {
+      "schema": "Generation",
+      "description": "Server-authoritative generation metadata records (owner read-only)"
+    }
+  }
+}

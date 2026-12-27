@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SnapShelf AI — Studio-Quality Product Photos in Seconds</title>
+  <meta name="description" content="Transform ordinary phone photos into studio-quality product images using AI. Purpose-built for Shopify, Amazon, Etsy, and e-commerce brands." />
+  
+  <!-- Fonts Preconnect & Stylesheet -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" />
+
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="/css/style.css" />
+
+  <!-- JavaScript App -->
+  <script type="module" src="/js/app.js"></script>
+</head>
+<body>
+
+  <!-- Sticky Navigation Header -->
+  <header class="header-sticky" id="mainHeader">
+    <div class="container nav-container">
+      <a href="#" class="logo" id="headerLogo">
+        <div class="logo-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+            <circle cx="12" cy="13" r="4"/>
+          </svg>
+        </div>
+        <span>SnapShelf<span>.AI</span></span>
+      </a>
+
+      <nav>
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="#features" class="nav-link">Features</a></li>
+          <li><a href="#how-it-works" class="nav-link">How it Works</a></li>
+          <li><a href="#showcase" class="nav-link">Showcase</a></li>
+          <li><a href="#pricing" class="nav-link">Pricing</a></li>
+          <li><a href="#faq" class="nav-link">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="/login.html" class="btn btn-ghost btn-sm" id="signInBtn">Sign In</a>
+        <a href="/signup.html" class="btn btn-primary btn-sm" id="getStartedNavBtn">Get Started</a>
+      </div>
+
+      <button class="mobile-toggle" id="mobileMenuBtn" aria-label="Toggle Navigation">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+
+    <!-- 2. Hero Section -->
+    <section class="hero-section" id="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="section-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2l2.4 7.2h7.6l-6 4.8 2.4 7.2-6-4.8-6 4.8 2.4-7.2-6-4.8h7.6z"/>
+            </svg>
+            AI E-Commerce Studio 2.0
+          </div>
+          
+          <h1 class="hero-title">
+            Create Professional Product Photography <span class="gradient-text-accent">in Seconds</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            Upload a simple phone photo and watch AI instantly transform it into studio-grade photography with realistic ray-traced lighting, custom backgrounds, and crisp studio-grade reflections.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="/signup.html" class="btn btn-primary btn-lg" id="heroStartFreeBtn">
+              Start Free Trial
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+
+            <button class="btn btn-secondary btn-lg" id="openDemoBtn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="5 3 19 12 5 21 5 3"/>
+              </svg>
+              Watch Demo
+            </button>
+          </div>
+
+          <div class="platform-pills">
+            <span>Built for top platforms:</span>
+            <ul class="platform-pill-list">
+              <li class="platform-pill">Shopify</li>
+              <li class="platform-pill">Amazon</li>
+              <li class="platform-pill">Etsy</li>
+              <li class="platform-pill">WooCommerce</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Interactive Before/After Studio Visual -->
+        <div class="hero-visual">
+          <div class="comparison-card" id="heroComparison">
+            
+            <!-- After (Studio Rendering Background) -->
+            <div class="comparison-image-container">
+              <img 
+                src="https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=1200&q=80" 
+                alt="SnapShelf AI Studio Rendering" 
+                class="comparison-img"
+                referrerpolicy="no-referrer"
+              />
+              <span class="comparison-label label-after">✨ SnapShelf AI Studio</span>
+            </div>
+
+            <!-- Before (Raw Phone Snapshot Overlay) -->
+            <div class="img-before-wrapper" id="beforeWrapper">
+              <img 
+                src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=1200&q=80" 
+                alt="Ordinary Phone Photo" 
+                class="comparison-img"
+                referrerpolicy="no-referrer"
+              />
+              <span class="comparison-label label-before">📱 Phone Snapshot</span>
+            </div>
+
+            <!-- Draggable Handle -->
+            <div class="comparison-slider-handle" id="sliderHandle">
+              <div class="slider-handle-button">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                  <path d="M18 8l4 4-4 4M6 8l-4 4 4 4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Floating AI Status Cards -->
+            <div class="floating-card card-top-left">
+              <div class="card-status-dot"></div>
+              <span>⚡ Background Isolated (0.3s)</span>
+            </div>
+
+            <div class="floating-card card-bottom-right">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent-indigo)" stroke-width="2">
+                <circle cx="12" cy="12" r="5"/>
+                <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+              </svg>
+              <span>💡 5500K Ray-Traced Studio Light</span>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Trusted By Section -->
+    <section class="trusted-section">
+      <div class="container">
+        <p class="trusted-title">Trusted by thousands of e-commerce businesses</p>
+        
+        <div class="trusted-logos">
+          <!-- Shopify -->
+          <div class="trusted-logo-item">
+            <svg viewBox="0 0 24 24" width="28" height="28">
+              <path d="M19.3 6.6c-.1-.1-.3-.1-.4 0l-1.9 1.9c-.2-.4-.6-.8-1.1-1l.7-2.9c.1-.3 0-.6-.3-.7L12 2.5c-.2-.1-.5 0-.6.2l-3 6c-.5.2-.9.6-1.1 1L5.4 7.8c-.1-.1-.3-.1-.4 0-.1.1-.1.3 0 .4l2 3.5c-.4.7-.6 1.5-.6 2.3 0 3.3 2.7 6 6 6s6-2.7 6-6c0-.8-.2-1.6-.6-2.3l2-3.5c.1-.1.1-.3 0-.4z"/>
+            </svg>
+            Shopify
+          </div>
+
+          <!-- Amazon -->
+          <div class="trusted-logo-item">
+            <svg viewBox="0 0 24 24" width="28" height="28">
+              <path d="M15.5 13.5c-.8.8-2.1 1.2-3.5 1.2-2.3 0-3.8-1.1-4.2-2.7h8.2c.1-.4.1-.8.1-1.2 0-3.2-2.3-5.3-5.5-5.3-3.4 0-5.6 2.5-5.6 5.8 0 3.4 2.3 5.8 5.8 5.8 2.2 0 4.1-.9 5.2-2.4l-.5-1.2zM10.5 7.5c1.6 0 2.7 1 2.9 2.3H7.7c.3-1.3 1.4-2.3 2.8-2.3z"/>
+            </svg>
+            Amazon A+
+          </div>
+
+          <!-- WooCommerce -->
+          <div class="trusted-logo-item">
+            <svg viewBox="0 0 24 24" width="28" height="28">
+              <path d="M2.2 6.5C1 8.2.3 10.3.3 12.6c0 5.4 4.1 9.8 9.3 10.3 1 .1 2 .1 3 0 5.2-.5 9.3-4.9 9.3-10.3 0-2.3-.7-4.4-1.9-6.1H2.2zM8.8 17.5l-2.4-7.5h2.2l1.3 4.9 1.4-4.9h2l1.4 4.9 1.3-4.9h2.2l-2.4 7.5h-2.1l-1.4-4.8-1.4 4.8H8.8z"/>
+            </svg>
+            WooCommerce
+          </div>
+
+          <!-- Etsy -->
+          <div class="trusted-logo-item">
+            <svg viewBox="0 0 24 24" width="28" height="28">
+              <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm3.8 14.5h-6v-2h2V13H10v-2h2V9.5h-2.2v-2h6v2h-2V11h2v2h-2v1.5h2.2v2z"/>
+            </svg>
+            Etsy
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Features Section -->
+    <section class="features-section" id="features">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-badge">Next-Gen AI Capabilities</div>
+          <h2 class="section-title">Everything You Need for <span class="gradient-text">Studio-Grade Images</span></h2>
+          <p class="section-subtitle">Eliminate expensive physical photo shoots, studio rentals, and tedious photoshop editing forever.</p>
+        </div>
+
+        <div class="features-grid">
+          
+          <!-- Card 1 -->
+          <div class="glass-card feature-card">
+            <div class="feature-icon-wrapper">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                <circle cx="8.5" cy="8.5" r="1.5"/>
+                <polyline points="21 15 16 10 5 21"/>
+              </svg>
+            </div>
+            <h3 class="feature-title">AI Background Generation</h3>
+            <p class="feature-desc">Generate marble pedestals, luxury minimalist rooms, tropical scenes, or sleek architectural stages matched to your brand identity.</p>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="glass-card feature-card">
+            <div class="feature-icon-wrapper">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="5"/>
+                <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+              </svg>
+            </div>
+            <h3 class="feature-title">Automatic Lighting</h3>
+            <p class="feature-desc">Intelligent AI ray-tracing analyzes product geometry to apply natural softbox key lights, fill lights, and dramatic rim highlights.</p>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="glass-card feature-card">
+            <div class="feature-icon-wrapper">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+            </div>
+            <h3 class="feature-title">Professional Shadows</h3>
+            <p class="feature-desc">Photorealistic contact shadows, soft ambient occlusion, and floor reflections physically grounded to surface materials.</p>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="glass-card feature-card">
+            <div class="feature-icon-wrapper">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="16 16 12 12 8 16"/>
+                <line x1="12" y1="12" x2="12" y2="21"/>
+                <path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/>
+              </svg>
+            </div>
+            <h3 class="feature-title">Studio HD Export</h3>
+            <p class="feature-desc">Crisp high-definition exports optimized for Shopify product pages, Amazon listings, high-density Retina displays, and ad creatives.</p>
+          </div>
+
+          <!-- Card 5 -->
+          <div class="glass-card feature-card">
+            <div class="feature-icon-wrapper">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="7" width="20" height="15" rx="2" ry="2"/>
+                <polyline points="17 2 12 7 7 2"/>
+              </svg>
+            </div>
+            <h3 class="feature-title">Batch Generation</h3>
+            <p class="feature-desc">Transform up to 500 product photos simultaneously with consistent studio backgrounds and brand lighting presets in minutes.</p>
+          </div>
+
+          <!-- Card 6 -->
+          <div class="glass-card feature-card">
+            <div class="feature-icon-wrapper">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+              </svg>
+            </div>
+            <h3 class="feature-title">Ultra-Fast Processing</h3>
+            <p class="feature-desc">Our proprietary neural pipeline renders each studio scene in under 2 seconds with zero queues or texture degradation.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. How It Works Section -->
+    <section class="how-section" id="how-it-works">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-badge">Simple 4-Step Process</div>
+          <h2 class="section-title">From Casual Snapshot to <span class="gradient-text">Studio Masterpiece</span></h2>
+          <p class="section-subtitle">No photography skills or expensive studio gear required.</p>
+        </div>
+
+        <div class="steps-grid">
+          
+          <!-- Step 1 -->
+          <div class="glass-card step-card">
+            <div class="step-number-badge">1</div>
+            <h3 class="step-title">Upload Product</h3>
+            <p class="step-desc">Snap a quick photo using your smartphone or upload any existing raw product file.</p>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="glass-card step-card">
+            <div class="step-number-badge">2</div>
+            <h3 class="step-title">Choose Style</h3>
+            <p class="step-desc">Select from 50+ curated studio scenes, surface materials, camera angles, and lighting moods.</p>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="glass-card step-card">
+            <div class="step-number-badge">3</div>
+            <h3 class="step-title">Generate AI Magic</h3>
+            <p class="step-desc">Our generative AI crafts studio lighting, shadow mapping, and background physics in 2 seconds.</p>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="glass-card step-card">
+            <div class="step-number-badge">4</div>
+            <h3 class="step-title">Download & Sell</h3>
+            <p class="step-desc">Save ultra crisp studio PNG/JPG files ready to boost store conversion rates by up to 340%.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Showcase Section -->
+    <section class="showcase-section" id="showcase">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-badge">Made with SnapShelf AI</div>
+          <h2 class="section-title">Explore Studio <span class="gradient-text">Transformations</span></h2>
+          <p class="section-subtitle">Real examples of AI studio photos generated across top e-commerce categories.</p>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="showcase-filters">
+          <button class="filter-btn active" data-category="all">All Products</button>
+          <button class="filter-btn" data-category="cosmetics">Cosmetics</button>
+          <button class="filter-btn" data-category="shoes">Footwear</button>
+          <button class="filter-btn" data-category="luxury">Luxury & Jewelry</button>
+          <button class="filter-btn" data-category="coffee">Food & Drink</button>
+          <button class="filter-btn" data-category="tech">Tech & Audio</button>
+        </div>
+
+        <!-- Showcase Grid -->
+        <div class="showcase-grid">
+          
+          <!-- Item 1 -->
+          <div class="showcase-card" data-category="cosmetics">
+            <img 
+              src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=1200&q=80" 
+              alt="Luxury Cosmetics" 
+              class="showcase-img"
+              referrerpolicy="no-referrer"
+            />
+            <div class="showcase-overlay">
+              <span class="showcase-category">Cosmetics</span>
+              <h4 class="showcase-title">Gold Serum • Obsidian Marble Stage</h4>
+            </div>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="showcase-card" data-category="shoes">
+            <img 
+              src="https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=1200&q=80" 
+              alt="Designer Shoes" 
+              class="showcase-img"
+              referrerpolicy="no-referrer"
+            />
+            <div class="showcase-overlay">
+              <span class="showcase-category">Footwear</span>
+              <h4 class="showcase-title">Aero Sneaker • Neon Rim Studio</h4>
+            </div>
+          </div>
+
+          <!-- Item 3 -->
+          <div class="showcase-card" data-category="luxury">
+            <img 
+              src="https://images.unsplash.com/photo-1523293182086-7651a899d37f?auto=format&fit=crop&w=1200&q=80" 
+              alt="Perfume" 
+              class="showcase-img"
+              referrerpolicy="no-referrer"
+            />
+            <div class="showcase-overlay">
+              <span class="showcase-category">Luxury & Jewelry</span>
+              <h4 class="showcase-title">Lumière Fragrance • Natural Sunlight</h4>
+            </div>
+          </div>
+
+          <!-- Item 4 -->
+          <div class="showcase-card" data-category="luxury">
+            <img 
+              src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1200&q=80" 
+              alt="Luxury Watch" 
+              class="showcase-img"
+              referrerpolicy="no-referrer"
+            />
+            <div class="showcase-overlay">
+              <span class="showcase-category">Luxury & Jewelry</span>
+              <h4 class="showcase-title">Titanium Chrono • Brushed Carbon</h4>
+            </div>
+          </div>
+
+          <!-- Item 5 -->
+          <div class="showcase-card" data-category="coffee">
+            <img 
+              src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?auto=format&fit=crop&w=1200&q=80" 
+              alt="Artisanal Coffee" 
+              class="showcase-img"
+              referrerpolicy="no-referrer"
+            />
+            <div class="showcase-overlay">
+              <span class="showcase-category">Food & Drink</span>
+              <h4 class="showcase-title">Artisan Roast • Espresso Bean Surface</h4>
+            </div>
+          </div>
+
+          <!-- Item 6 -->
+          <div class="showcase-card" data-category="tech">
+            <img 
+              src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1200&q=80" 
+              alt="Technology" 
+              class="showcase-img"
+              referrerpolicy="no-referrer"
+            />
+            <div class="showcase-overlay">
+              <span class="showcase-category">Tech & Audio</span>
+              <h4 class="showcase-title">Wireless Studio Pro • Ambient Backdrop</h4>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Testimonials Section -->
+    <section class="testimonials-section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-badge">Customer Success Stories</div>
+          <h2 class="section-title">Loved by E-Commerce <span class="gradient-text">Founders</span></h2>
+          <p class="section-subtitle">Discover how brands are scaling product imagery and boosting sales with SnapShelf AI.</p>
+        </div>
+
+        <div class="testimonials-grid">
+          
+          <!-- Testimonial 1 -->
+          <div class="glass-card testimonial-card">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-quote">"SnapShelf saved us over $15,000 per quarterly photo shoot. Our click-through rate jumped 42% on Meta Ads in week one!"</p>
+            <div class="testimonial-user">
+              <div class="avatar-initials">SL</div>
+              <div>
+                <div class="user-name">Sarah Lin</div>
+                <div class="user-title">Founder, Aura Skincare (Shopify Top 1%)</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Testimonial 2 -->
+          <div class="glass-card testimonial-card">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-quote">"We converted 400 raw sneaker phone shots into studio grade Amazon listings in one single afternoon. Unbelievable ROI."</p>
+            <div class="testimonial-user">
+              <div class="avatar-initials" style="background: linear-gradient(135deg, #a855f7, #3b82f6);">MV</div>
+              <div>
+                <div class="user-name">Marcus Vance</div>
+                <div class="user-title">Head of Growth, Apex Kicks</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Testimonial 3 -->
+          <div class="glass-card testimonial-card">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-quote">"The ray-traced lighting and contact shadows are indistinguishable from $500/hr photography studios. An essential tool for Etsy brands."</p>
+            <div class="testimonial-user">
+              <div class="avatar-initials" style="background: linear-gradient(135deg, #06b6d4, #10b981);">ER</div>
+              <div>
+                <div class="user-name">Elena Rostova</div>
+                <div class="user-title">Owner, Lumière Atelier</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Pricing Preview Section -->
+    <section class="pricing-section" id="pricing">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-badge">Transparent Pricing</div>
+          <h2 class="section-title">Simple Plans for <span class="gradient-text">Every E-Commerce Brand</span></h2>
+          <p class="section-subtitle">Start free with 5 complimentary image generations. No credit card required.</p>
+        </div>
+
+        <!-- Monthly vs Yearly Toggle -->
+        <div class="pricing-toggle-wrapper">
+          <span class="pricing-toggle-label active" id="labelMonthly">Monthly Billing</span>
+          <div class="pricing-switch" id="pricingSwitch">
+            <div class="pricing-switch-thumb"></div>
+          </div>
+          <span class="pricing-toggle-label" id="labelYearly">Annual Billing</span>
+          <span class="save-badge">Save 20%</span>
+        </div>
+
+        <!-- Pricing Cards Grid -->
+        <div class="pricing-grid">
+          
+          <!-- Plan 1: Starter -->
+          <div class="glass-card pricing-card">
+            <div>
+              <h3 class="plan-name">Starter</h3>
+              <p class="plan-desc">Perfect for solo Etsy & Shopify sellers taking off.</p>
+              <div class="plan-price" id="priceStarter">$19 <span class="plan-period">/ mo</span></div>
+              
+              <ul class="plan-features">
+                <li class="plan-feature-item">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                  100 HD AI Renders / mo
+                </li>
+                <li class="plan-feature-item">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                  Standard Studio Lighting
+                </li>
+                <li class="plan-feature-item">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                  15 Curated Studio Scenes
+                </li>
+                <li class="plan-feature-item">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                  1080p High-Res Export
+                </li>
+              </ul>
+            </div>
+
+            <a href="/signup.html" class="btn btn-secondary pricing-plan-btn" id="planStarterBtn" style="width: 100%;">Start Free Trial</a>
+          </div>
+
+          <!-- Plan 2: Pro (HIGHLIGHTED) -->
+          <div class="glass-card pricing-card popular">
+            <div class="popular-badge">Most Popular</div>
+            <div>
+              <h3 class="plan-name">Pro Studio</h3>
+              <p class="plan-desc">Designed for scaling Amazon & Shopify stores.</p>
+              <div class="plan-price" id="pricePro">$49 <span class="plan-period">/ mo</span></div>
+              
+              <ul class="plan-features">
+                <li class="plan-feature-item">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                  <strong>1,000 Studio HD Renders / mo</strong>
+                </li>
+                <li class="plan-feature-item">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                  Advanced AI Ray-Traced Lighting
+                </li>
+                <li class="plan-feature-item">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                  All 50+ Studio Background Styles
+                </li>
+                <li class="plan-feature-item">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                  Batch Generation (50 at once)
+                </li>
+                <li class="plan-feature-item">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                  Full Commercial License
+                </li>
+              </ul>
+            </div>
+
+            <a href="/signup.html" class="btn btn-primary pricing-plan-btn" id="planProBtn" style="width: 100%;">Get Started with Pro</a>
+          </div>
+
+          <!-- Plan 3: Business -->
+          <div class="glass-card pricing-card">
+            <div>
+              <h3 class="plan-name">Enterprise</h3>
+              <p class="plan-desc">For high-volume brands, agencies & multi-store accounts.</p>
+              <div class="plan-price" id="priceBusiness">$149 <span class="plan-period">/ mo</span></div>
+              
+              <ul class="plan-features">
+                <li class="plan-feature-item">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                  <strong>Unlimited Studio AI Renders</strong>
+                </li>
+                <li class="plan-feature-item">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                  Priority Neural Queue (0.8s)
+                </li>
+                <li class="plan-feature-item">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                  Dedicated API & Zapier Access
+                </li>
+                <li class="plan-feature-item">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                  Custom Brand Scene Presets
+                </li>
+                <li class="plan-feature-item">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                  Dedicated Account Manager
+                </li>
+              </ul>
+            </div>
+
+            <a href="mailto:enterprise@snapshelf.ai?subject=Enterprise%20Plan%20Inquiry" class="btn btn-secondary pricing-plan-btn" id="planEnterpriseBtn" style="width: 100%;">Contact Sales</a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. FAQ Section -->
+    <section class="faq-section" id="faq">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-badge">Got Questions?</div>
+          <h2 class="section-title">Frequently Asked <span class="gradient-text">Questions</span></h2>
+          <p class="section-subtitle">Everything you need to know about SnapShelf AI photography generation.</p>
+        </div>
+
+        <div class="faq-container">
+          
+          <!-- Q1 -->
+          <div class="faq-item active">
+            <button class="faq-question">
+              How does SnapShelf AI differ from basic background removers?
+              <span class="faq-icon">↓</span>
+            </button>
+            <div class="faq-answer">
+              Unlike traditional background removers that leave flat or cutout images, SnapShelf AI uses generative ray-tracing physics. It places your product inside a realistic 3D studio environment, generating natural contact shadows, ambient lighting reflections, depth of field, and material contact surfaces.
+            </div>
+          </div>
+
+          <!-- Q2 -->
+          <div class="faq-item">
+            <button class="faq-question">
+              What resolution and file format are the exported images?
+              <span class="faq-icon">↓</span>
+            </button>
+            <div class="faq-answer">
+              SnapShelf exports in crisp high-definition Studio resolution (1024x1024px) in PNG or JPEG format. All generated images meet strict requirements for Shopify, Amazon listings, Etsy listings, and Instagram ad formats.
+            </div>
+          </div>
+
+          <!-- Q3 -->
+          <div class="faq-item">
+            <button class="faq-question">
+              Do I own full commercial rights to the generated product photos?
+              <span class="faq-icon">↓</span>
+            </button>
+            <div class="faq-answer">
+              Yes, absolutely! You retain 100% full commercial ownership rights to every photo generated on SnapShelf AI. You are free to use them across online storefronts, social campaigns, print materials, or billboard ads.
+            </div>
+          </div>
+
+          <!-- Q4 -->
+          <div class="faq-item">
+            <button class="faq-question">
+              Can I upload my own custom background scenes or brand guidelines?
+              <span class="faq-icon">↓</span>
+            </button>
+            <div class="faq-answer">
+              Yes! On our Pro and Enterprise plans, you can upload custom background images, mood boards, or brand color palettes so the AI generates scenes tailored to your exact brand aesthetics.
+            </div>
+          </div>
+
+          <!-- Q5 -->
+          <div class="faq-item">
+            <button class="faq-question">
+              Will the AI alter the actual shape or colors of my product?
+              <span class="faq-icon">↓</span>
+            </button>
+            <div class="faq-answer">
+              No. Our proprietary product protection masking keeps your physical product, logos, text, and original colors 100% intact while only rendering the surrounding studio environment and realistic light reflections onto your product surface.
+            </div>
+          </div>
+
+          <!-- Q6 -->
+          <div class="faq-item">
+            <button class="faq-question">
+              Can I try SnapShelf AI before subscribing?
+              <span class="faq-icon">↓</span>
+            </button>
+            <div class="faq-answer">
+              Yes! When you sign up, you automatically receive 5 complimentary free image generations to create and download studio product photos without entering any credit card information.
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. Final CTA Section -->
+    <section class="cta-section">
+      <div class="container">
+        <div class="cta-box">
+          <h2 class="cta-title">Ready to Transform Your <span class="gradient-text-accent">Product Photography?</span></h2>
+          <p class="cta-subtitle">Join over 12,000+ e-commerce brands creating high-converting studio imagery in seconds. No credit card required.</p>
+          
+          <div class="cta-buttons">
+            <a href="#pricing" class="btn btn-primary btn-lg">
+              Start Free Trial
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a href="#pricing" class="btn btn-secondary btn-lg">View Pricing</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 11. Footer Section -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        
+        <div class="footer-brand">
+          <a href="#" class="logo">
+            <div class="logo-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                <circle cx="12" cy="13" r="4"/>
+              </svg>
+            </div>
+            <span>SnapShelf<span style="color: var(--accent-indigo);">.AI</span></span>
+          </a>
+          <p class="footer-tagline">
+            Transform ordinary product photos into studio-quality images using AI. Designed for modern e-commerce sellers.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="#features" class="footer-link">Features</a></li>
+            <li><a href="#how-it-works" class="footer-link">How it Works</a></li>
+            <li><a href="#showcase" class="footer-link">Showcase</a></li>
+            <li><a href="#pricing" class="footer-link">Pricing</a></li>
+            <li><a href="#faq" class="footer-link">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Use Cases</h4>
+          <ul class="footer-links">
+            <li><a href="#" class="footer-link">Shopify Sellers</a></li>
+            <li><a href="#" class="footer-link">Amazon A+ Content</a></li>
+            <li><a href="#" class="footer-link">Etsy Brands</a></li>
+            <li><a href="#" class="footer-link">WooCommerce Stores</a></li>
+            <li><a href="#" class="footer-link">Dropshippers</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Legal & Security</h4>
+          <ul class="footer-links">
+            <li><a href="#" class="footer-link">Privacy Policy</a></li>
+            <li><a href="#" class="footer-link">Terms of Service</a></li>
+            <li><a href="#" class="footer-link">Security Overview</a></li>
+            <li><a href="#" class="footer-link">Commercial License</a></li>
+            <li><a href="#" class="footer-link">Cookie Settings</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <div>© 2026 SnapShelf AI Inc. All rights reserved. Built with precision.</div>
+        <div class="footer-status">
+          <div class="status-indicator"></div>
+          All AI Rendering Systems Operational
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 12. Watch Demo Video Modal Overlay -->
+  <div class="modal-overlay" id="demoModal">
+    <div class="modal-content">
+      <button class="modal-close" id="closeDemoBtn" aria-label="Close Modal">✕</button>
+      <div class="modal-video-placeholder">
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="12" cy="12" r="10"/>
+          <polygon points="10 8 16 12 10 16 10 8" fill="currentColor"/>
+        </svg>
+        <h3 style="font-size: 1.5rem; margin-bottom: 8px;">SnapShelf AI Product Studio Demo</h3>
+        <p style="color: var(--text-secondary); max-width: 480px; margin: 0 auto;">See how SnapShelf AI isolates products, constructs 3D ray-traced lighting environments, and generates high-converting studio photography in under 2 seconds.</p>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

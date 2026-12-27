@@ -1,0 +1,6 @@
+{
+  "name": "SnapShelf AI",
+  "description": "AI-powered product photography landing page for SnapShelf AI, transforming phone snapshots into studio-quality e-commerce imagery.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
